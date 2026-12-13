@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorías personalizadas — Mis Finanzas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5C7CFF',
+        'on-primary': '#0B1120',
+        'primary-text': '#8AA2FF',
+        'primary-container': '#263454',
+        'on-primary-container': '#FFFFFF',
+        'cta': '#FFFFFF',
+        'on-cta': '#0F172A',
+        'secondary': '#8AA2FF',
+        'on-secondary': '#0F172A',
+        'secondary-container': '#24314A',
+        'on-secondary-container': '#CDD0D6',
+        'background': '#17202E',
+        'on-background': '#FFFFFF',
+        'surface': '#202A3E',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#CDD0D6',
+        'on-surface-subtle': '#8F9BB3',
+        'surface-container-low': '#17202E',
+        'surface-container': '#202A3E',
+        'surface-container-high': '#2A364F',
+        'outline': '#3B4A68',
+        'outline-variant': '#2C3952',
+        'income': '#34EDB3',
+        'on-income': '#06281E',
+        'income-text': '#34EDB3',
+        'income-container': '#223F4C',
+        'on-income-container': '#34EDB3',
+        'expense': '#FF6B6B',
+        'on-expense': '#1F0707',
+        'expense-text': '#FF6B6B',
+        'expense-container': '#3B3243',
+        'on-expense-container': '#FF6F6F',
+        'budget': '#FBBF24',
+        'on-budget': '#231902',
+        'budget-text': '#FBBF24',
+        'budget-container': '#3B3C3B',
+        'on-budget-container': '#FBBF24',
+        'savings': '#5C7CFF',
+        'on-savings': '#0B1120',
+        'savings-text': '#8AA2FF',
+        'savings-container': '#283556',
+        'on-savings-container': '#CDD0D6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '15px',
+        'xl': '15px',
+        '2xl': '20px',
+        'full': '80px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'page-margin': '16px',
+        'section-gap': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.08px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.66px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.54px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-page-margin pt-lg pb-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <a href="../registrar-gasto/RegistrarGasto.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Volver" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline-variant hover:border-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Categorías</h1>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pb-2xl flex flex-col gap-section-gap">
+      <!-- Formulario para crear o editar categoría -->
+      <article class="bg-surface rounded-lg border border-outline-variant p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nueva categoría</h2>
+
+        <!-- Tipo: Ingreso o Gasto (pills estilo exchange) -->
+        <div class="grid grid-cols-2 gap-xs p-xs rounded-full bg-background border border-outline-variant">
+          <button type="button" class="px-md py-sm rounded-full bg-cta text-on-cta font-label text-label-md">Gasto</button>
+          <button type="button" class="px-md py-sm rounded-full text-on-surface-muted font-label text-label-md">Ingreso</button>
+        </div>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Nombre de la categoría</span>
+          <input type="text" placeholder="Ej. Mascotas o Café" class="w-full px-lg py-md rounded-DEFAULT bg-background border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-subtle focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <!-- Selector de icono -->
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Icono</span>
+          <div class="grid grid-cols-6 gap-sm">
+            <button type="button" aria-label="Icono mascota" class="w-10 h-10 rounded-md bg-primary-container text-primary border border-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pets</span>
+            </button>
+            <button type="button" aria-label="Icono café" class="w-10 h-10 rounded-md bg-background border border-outline-variant text-on-surface-muted inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_cafe</span>
+            </button>
+            <button type="button" aria-label="Icono estudios" class="w-10 h-10 rounded-md bg-background border border-outline-variant text-on-surface-muted inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </button>
+            <button type="button" aria-label="Icono gimnasio" class="w-10 h-10 rounded-md bg-background border border-outline-variant text-on-surface-muted inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fitness_center</span>
+            </button>
+            <button type="button" aria-label="Icono regalos" class="w-10 h-10 rounded-md bg-background border border-outline-variant text-on-surface-muted inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">redeem</span>
+            </button>
+            <button type="button" aria-label="Icono tecnología" class="w-10 h-10 rounded-md bg-background border border-outline-variant text-on-surface-muted inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">devices</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector de color -->
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Color</span>
+          <div class="flex items-center gap-md">
+            <button type="button" aria-label="Color principal" class="w-8 h-8 rounded-full bg-primary ring-2 ring-offset-2 ring-offset-surface ring-primary"></button>
+            <button type="button" aria-label="Color secundario" class="w-8 h-8 rounded-full bg-secondary"></button>
+            <button type="button" aria-label="Color presupuesto" class="w-8 h-8 rounded-full bg-budget"></button>
+            <button type="button" aria-label="Color ingresos" class="w-8 h-8 rounded-full bg-income"></button>
+            <button type="button" aria-label="Color gastos" class="w-8 h-8 rounded-full bg-expense"></button>
+          </div>
+        </div>
+
+        <button type="button" class="w-full px-xl py-md rounded-full bg-cta text-on-cta font-label text-label-lg hover:opacity-95">
+          <span data-design-text-token="label-lg">Guardar categoría</span>
+        </button>
+      </article>
+
+      <!-- Listado de categorías existentes -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Categorías existentes</h2>
+
+        <div class="bg-surface rounded-lg border border-outline-variant p-md flex items-center justify-between">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-expense-container text-expense inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restaurant</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Alimentación</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-subtle">Gasto</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Editar Alimentación" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+          </button>
+        </div>
+
+        <div class="bg-surface rounded-lg border border-outline-variant p-md flex items-center justify-between">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-expense-container text-expense inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions_bus</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Transporte</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-subtle">Gasto</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Editar Transporte" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+          </button>
+        </div>
+
+        <div class="bg-surface rounded-lg border border-outline-variant p-md flex items-center justify-between">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-income-container text-income inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sueldo</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-subtle">Ingreso</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Editar Sueldo" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

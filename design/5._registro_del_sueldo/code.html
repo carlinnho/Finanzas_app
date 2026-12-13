@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro del sueldo — Mis Finanzas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5C7CFF',
+        'on-primary': '#0B1120',
+        'primary-text': '#8AA2FF',
+        'primary-container': '#263454',
+        'on-primary-container': '#FFFFFF',
+        'cta': '#FFFFFF',
+        'on-cta': '#0F172A',
+        'secondary': '#8AA2FF',
+        'on-secondary': '#0F172A',
+        'secondary-container': '#24314A',
+        'on-secondary-container': '#CDD0D6',
+        'background': '#17202E',
+        'on-background': '#FFFFFF',
+        'surface': '#202A3E',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#CDD0D6',
+        'on-surface-subtle': '#8F9BB3',
+        'surface-container-low': '#17202E',
+        'surface-container': '#202A3E',
+        'surface-container-high': '#2A364F',
+        'outline': '#3B4A68',
+        'outline-variant': '#2C3952',
+        'income': '#34EDB3',
+        'on-income': '#06281E',
+        'income-text': '#34EDB3',
+        'income-container': '#223F4C',
+        'on-income-container': '#34EDB3',
+        'expense': '#FF6B6B',
+        'on-expense': '#1F0707',
+        'expense-text': '#FF6B6B',
+        'expense-container': '#3B3243',
+        'on-expense-container': '#FF6F6F',
+        'budget': '#FBBF24',
+        'on-budget': '#231902',
+        'budget-text': '#FBBF24',
+        'budget-container': '#3B3C3B',
+        'on-budget-container': '#FBBF24',
+        'savings': '#5C7CFF',
+        'on-savings': '#0B1120',
+        'savings-text': '#8AA2FF',
+        'savings-container': '#283556',
+        'on-savings-container': '#CDD0D6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '15px',
+        'xl': '15px',
+        '2xl': '20px',
+        'full': '80px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'page-margin': '16px',
+        'section-gap': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.08px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.66px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.54px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-page-margin pt-lg pb-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <a href="../inicio/Inicio.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Volver al inicio" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline-variant hover:border-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Registro del sueldo</h1>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pb-2xl flex flex-col gap-section-gap">
+      <!-- Sueldo bruto -->
+      <article class="bg-surface rounded-lg border border-outline-variant p-xl flex flex-col gap-sm">
+        <label for="gross-salary" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Sueldo bruto mensual (PEN)</label>
+        <div class="flex items-baseline gap-sm">
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-text">S/</span>
+          <input id="gross-salary" type="number" step="0.01" value="1250.00" class="w-full border-0 p-0 bg-transparent font-display text-display-lg-mobile text-on-surface tabular-nums focus:ring-0">
+        </div>
+      </article>
+
+      <!-- Selector de AFP -->
+      <section class="flex flex-col gap-sm">
+        <label for="afp-select" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Régimen de pensión / AFP</label>
+        <select id="afp-select" class="w-full px-lg py-md rounded-DEFAULT bg-background border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="integra" selected>AFP Integra</option>
+          <option value="prima">Prima AFP</option>
+          <option value="profuturo">Profuturo AFP</option>
+          <option value="habitat">AFP Habitat</option>
+          <option value="onp">ONP (Sistema Nacional)</option>
+        </select>
+      </section>
+
+      <!-- Descuentos configurables -->
+      <section class="bg-surface rounded-lg border border-outline-variant p-lg flex flex-col gap-md">
+        <header class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Descuentos configurables</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary-text">% / S/</span>
+        </header>
+
+        <!-- Descuento 1 -->
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex-1 flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Aporte obligatorio AFP</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-subtle tabular-nums">Equivale a S/ 125.00</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <input type="number" value="10.0" step="0.1" aria-label="Porcentaje aporte obligatorio" class="w-20 px-md py-sm rounded-DEFAULT bg-background border border-outline-variant text-body-md text-right text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            <span class="px-sm py-sm rounded-DEFAULT bg-background border border-outline-variant text-on-surface-muted font-label text-label-md">%</span>
+          </div>
+        </div>
+
+        <!-- Descuento 2 -->
+        <div class="flex items-center justify-between gap-md pt-md border-t border-outline-variant">
+          <div class="flex-1 flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Comisión y seguro</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-subtle tabular-nums">Importe fijo mensual</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span class="px-sm py-sm rounded-DEFAULT bg-background border border-outline-variant text-on-surface-muted font-label text-label-md">S/</span>
+            <input type="number" value="25.00" step="0.50" aria-label="Importe comisión y seguro" class="w-20 px-md py-sm rounded-DEFAULT bg-background border border-outline-variant text-body-md text-right text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+      </section>
+
+      <!-- Resumen de descuentos y sueldo neto -->
+      <article class="bg-surface rounded-lg border border-primary p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Sueldo bruto</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">S/ 1,250.00</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Total descuentos</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-expense tabular-nums">- S/ 150.00</span>
+        </div>
+        <div class="flex items-center justify-between pt-md border-t border-outline-variant">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sueldo neto calculado</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-income tabular-nums">S/ 1,100.00</span>
+        </div>
+      </article>
+
+      <div class="mt-auto pt-sm">
+        <a href="../inicio/Inicio.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-xl py-lg rounded-full bg-cta text-on-cta font-label text-label-lg hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-lg">Registrar ingreso mensual</span>
+        </a>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

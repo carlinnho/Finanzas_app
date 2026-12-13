@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metas de ahorro — Mis Finanzas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5C7CFF',
+        'on-primary': '#0B1120',
+        'primary-text': '#8AA2FF',
+        'primary-container': '#263454',
+        'on-primary-container': '#FFFFFF',
+        'cta': '#FFFFFF',
+        'on-cta': '#0F172A',
+        'secondary': '#8AA2FF',
+        'on-secondary': '#0F172A',
+        'secondary-container': '#24314A',
+        'on-secondary-container': '#CDD0D6',
+        'background': '#17202E',
+        'on-background': '#FFFFFF',
+        'surface': '#202A3E',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#CDD0D6',
+        'on-surface-subtle': '#8F9BB3',
+        'surface-container-low': '#17202E',
+        'surface-container': '#202A3E',
+        'surface-container-high': '#2A364F',
+        'outline': '#3B4A68',
+        'outline-variant': '#2C3952',
+        'income': '#34EDB3',
+        'on-income': '#06281E',
+        'income-text': '#34EDB3',
+        'income-container': '#223F4C',
+        'on-income-container': '#34EDB3',
+        'expense': '#FF6B6B',
+        'on-expense': '#1F0707',
+        'expense-text': '#FF6B6B',
+        'expense-container': '#3B3243',
+        'on-expense-container': '#FF6F6F',
+        'budget': '#FBBF24',
+        'on-budget': '#231902',
+        'budget-text': '#FBBF24',
+        'budget-container': '#3B3C3B',
+        'on-budget-container': '#FBBF24',
+        'savings': '#5C7CFF',
+        'on-savings': '#0B1120',
+        'savings-text': '#8AA2FF',
+        'savings-container': '#283556',
+        'on-savings-container': '#CDD0D6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '15px',
+        'xl': '15px',
+        '2xl': '20px',
+        'full': '80px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'page-margin': '16px',
+        'section-gap': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.08px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.66px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.54px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-page-margin pt-lg pb-md flex items-center justify-between gap-md">
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Metas de ahorro</h1>
+        <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-subtle tabular-nums">Total acumulado: S/ 1,450.00</span>
+      </div>
+      <button type="button" id="open-goal-modal" class="inline-flex items-center gap-xs px-lg py-sm rounded-full bg-cta text-on-cta font-label text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md">Nueva meta</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-page-margin pb-3xl flex flex-col gap-section-gap">
+      <!-- Aviso de regla contable -->
+      <div class="rounded-lg bg-surface border border-outline-variant text-on-surface-muted p-md flex items-start gap-sm">
+        <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">savings</span>
+        <p data-design-text-token="body-sm" class="text-body-sm">
+          Los aportes a tus metas se reservan aparte y no se contabilizan como gastos de consumo.
+        </p>
+      </div>
+
+      <!-- Pestañas Activas / Completadas estilo exchange pills -->
+      <div class="grid grid-cols-2 gap-xs p-xs rounded-full bg-surface border border-outline-variant">
+        <button type="button" id="tab-active" class="py-sm rounded-full bg-cta text-on-cta font-label text-label-md">Activas (2)</button>
+        <button type="button" id="tab-completed" class="py-sm rounded-full text-on-surface-muted font-label text-label-md">Completadas (1)</button>
+      </div>
+
+      <!-- Metas activas -->
+      <section id="active-goals" class="flex flex-col gap-md pb-xl">
+        <!-- Guitarra eléctrica -->
+        <article class="bg-surface rounded-lg border border-outline-variant p-lg flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded-full bg-savings-container text-primary-text inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">music_note</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Guitarra eléctrica</h2>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-subtle tabular-nums">Meta: S/ 700.00 · Mar 2027</span>
+              </div>
+            </div>
+            <span class="px-md py-xs rounded-full bg-savings-container text-primary-text font-label text-label-md tabular-nums">64%</span>
+          </div>
+
+          <div class="w-full h-1.5 rounded-full bg-background overflow-hidden">
+            <div class="h-full rounded-full w-[64%]" style="background: linear-gradient(73.6deg, #5C7CFF 0%, #8AA2FF 100%);"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-md text-body-sm">
+            <div class="flex flex-col">
+              <span class="text-on-surface-subtle">Acumulado</span>
+              <span class="font-label text-label-lg text-primary-text tabular-nums">S/ 450.00</span>
+            </div>
+            <div class="flex flex-col text-right">
+              <span class="text-on-surface-subtle">Restante</span>
+              <span class="font-label text-label-lg text-on-surface tabular-nums">S/ 250.00</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between px-md py-sm rounded-md bg-background border border-outline-variant">
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Cuota mensual automática</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">S/ 83.33 / mes</span>
+          </div>
+
+          <footer class="flex items-center justify-end gap-sm pt-xs border-t border-outline-variant">
+            <button type="button" class="open-goal-detail px-lg py-sm rounded-full bg-surface border border-primary text-on-surface font-label text-label-md hover:bg-surface-container-high">Ver detalle y aportar</button>
+          </footer>
+        </article>
+
+        <!-- Nintendo Switch -->
+        <article class="bg-surface rounded-lg border border-outline-variant p-lg flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded-full bg-savings-container text-primary-text inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sports_esports</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nintendo Switch</h2>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-subtle tabular-nums">Meta: S/ 2,000.00 · Oct 2027</span>
+              </div>
+            </div>
+            <span class="px-md py-xs rounded-full bg-savings-container text-primary-text font-label text-label-md tabular-nums">50%</span>
+          </div>
+
+          <div class="w-full h-1.5 rounded-full bg-background overflow-hidden">
+            <div class="h-full rounded-full w-[50%]" style="background: linear-gradient(73.6deg, #5C7CFF 0%, #8AA2FF 100%);"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-md text-body-sm">
+            <div class="flex flex-col">
+              <span class="text-on-surface-subtle">Acumulado</span>
+              <span class="font-label text-label-lg text-primary-text tabular-nums">S/ 1,000.00</span>
+            </div>
+            <div class="flex flex-col text-right">
+              <span class="text-on-surface-subtle">Restante</span>
+              <span class="font-label text-label-lg text-on-surface tabular-nums">S/ 1,000.00</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between px-md py-sm rounded-md bg-background border border-outline-variant">
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Cuota mensual automática</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">S/ 100.00 / mes</span>
+          </div>
+
+          <footer class="flex items-center justify-end gap-sm pt-xs border-t border-outline-variant">
+            <button type="button" class="open-goal-detail px-lg py-sm rounded-full bg-surface border border-primary text-on-surface font-label text-label-md hover:bg-surface-container-high">Ver detalle y aportar</button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Metas completadas (oculta por defecto) -->
+      <section id="completed-goals" class="hidden flex flex-col gap-md pb-xl">
+        <article class="bg-surface rounded-lg border border-outline-variant p-lg flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded-full bg-income-container text-income inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fondo de emergencia</h2>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-subtle tabular-nums">Meta alcanzada: S/ 500.00</span>
+              </div>
+            </div>
+            <span class="px-md py-xs rounded-full bg-income-container text-on-income-container font-label text-label-md">100%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-background overflow-hidden">
+            <div class="h-full rounded-full bg-income w-full"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Modal Crear Meta -->
+    <dialog id="goal-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="goal-modal-title" class="rounded-lg bg-surface text-on-surface border border-outline-variant p-xl w-full max-w-sm backdrop:bg-background/80">
+      <header class="flex items-center justify-between gap-md mb-lg">
+        <h2 id="goal-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Crear meta de ahorro</h2>
+        <button type="button" id="close-goal-modal" aria-label="Cerrar" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form class="flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Nombre de la meta</span>
+          <input type="text" placeholder="Ej. Viaje de fin de año" class="w-full px-md py-sm rounded-DEFAULT bg-background border border-outline-variant text-body-md text-on-surface">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Monto objetivo (PEN)</span>
+          <input type="number" placeholder="1500.00" class="w-full px-md py-sm rounded-DEFAULT bg-background border border-outline-variant text-body-md text-on-surface tabular-nums">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Fecha objetivo (cuota automática)</span>
+          <input type="date" value="2027-06-30" class="w-full px-md py-sm rounded-DEFAULT bg-background border border-outline-variant text-body-md text-on-surface tabular-nums">
+        </label>
+        <div class="flex items-center justify-end gap-sm pt-sm">
+          <button type="button" id="cancel-goal-modal" class="px-lg py-sm rounded-full bg-surface border border-primary text-on-surface font-label text-label-lg">Cancelar</button>
+          <button type="button" id="save-goal-modal" class="px-lg py-sm rounded-full bg-cta text-on-cta font-label text-label-lg">Crear meta</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Detalle de meta con aportes y retiros provisionales -->
+    <dialog id="goal-detail-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="goal-detail-title" class="rounded-lg bg-surface text-on-surface border border-outline-variant p-xl w-full max-w-sm backdrop:bg-background/80">
+      <header class="flex items-center justify-between gap-md mb-md">
+        <h2 id="goal-detail-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Guitarra eléctrica</h2>
+        <button type="button" id="close-goal-detail" aria-label="Cerrar" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="flex flex-col gap-md mb-lg">
+        <div class="p-md rounded-md bg-savings-container flex justify-between items-center">
+          <span data-design-text-token="body-sm" class="text-body-sm text-on-savings-container">Acumulado / Meta</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">S/ 450.00 / S/ 700.00</span>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Monto de aporte o retiro (PEN)</span>
+          <input type="number" value="100.00" class="w-full px-md py-sm rounded-DEFAULT bg-background border border-outline-variant text-body-md text-on-surface tabular-nums">
+        </label>
+      </div>
+      <footer class="grid grid-cols-2 gap-sm">
+        <button type="button" id="withdraw-goal-btn" class="px-lg py-sm rounded-full bg-surface border border-primary text-on-surface font-label text-label-lg">Retirar</button>
+        <button type="button" id="deposit-goal-btn" class="px-lg py-sm rounded-full bg-cta text-on-cta font-label text-label-lg">Aportar</button>
+      </footer>
+    </dialog>
+
+    <!-- Barra de navegación inferior compartida -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-40 bg-background border-t border-outline-variant">
+      <div class="max-w-md mx-auto px-sm h-16 grid grid-cols-5 items-center">
+        <a href="../inicio/Inicio.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-subtle hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+        </a>
+        <a href="../historial/Historial.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-subtle hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Historial</span>
+        </a>
+        <div class="flex items-center justify-center -mt-5">
+          <button type="button" id="open-register-btn" aria-label="Registrar movimiento" class="w-14 h-14 rounded-full bg-primary text-cta flex items-center justify-center hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">add</span>
+          </button>
+        </div>
+        <a href="../presupuestos/Presupuestos.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-subtle hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pie_chart</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Presupuesto</span>
+        </a>
+        <a href="../ahorros/Ahorros.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">savings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Ahorros</span>
+        </a>
+      </div>
+    </nav>
+
+    <dialog id="register-sheet" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="register-sheet-title" class="rounded-t-2xl bg-surface text-on-surface border-t border-outline-variant p-xl w-full max-w-md mb-0 mt-auto backdrop:bg-background/80">
+      <header class="flex items-center justify-between gap-md mb-lg">
+        <h2 id="register-sheet-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">¿Qué deseas registrar?</h2>
+        <button type="button" id="close-register-btn" aria-label="Cerrar menú" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-muted hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="flex flex-col gap-sm">
+        <a href="../registrar-gasto/RegistrarGasto.html" class="flex items-center justify-between p-lg rounded-lg bg-background border border-outline-variant hover:border-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Registrar gasto</span><span class="material-symbols-outlined text-on-surface-subtle" aria-hidden="true">chevron_right</span></a>
+        <a href="../registrar-ingreso/RegistrarIngreso.html" class="flex items-center justify-between p-lg rounded-lg bg-background border border-outline-variant hover:border-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Registrar ingreso</span><span class="material-symbols-outlined text-on-surface-subtle" aria-hidden="true">chevron_right</span></a>
+        <a href="../registrar-sueldo/RegistrarSueldo.html" class="flex items-center justify-between p-lg rounded-lg bg-background border border-outline-variant hover:border-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Registrar sueldo con AFP</span><span class="material-symbols-outlined text-on-surface-subtle" aria-hidden="true">chevron_right</span></a>
+      </div>
+    </dialog>
+  </div>
+
+  <script>
+    const regSheet = document.getElementById('register-sheet');
+    document.getElementById('open-register-btn').addEventListener('click', () => regSheet.showModal());
+    document.getElementById('close-register-btn').addEventListener('click', () => regSheet.close());
+
+    const goalModal = document.getElementById('goal-modal');
+    document.getElementById('open-goal-modal').addEventListener('click', () => goalModal.showModal());
+    document.getElementById('close-goal-modal').addEventListener('click', () => goalModal.close());
+    document.getElementById('cancel-goal-modal').addEventListener('click', () => goalModal.close());
+    document.getElementById('save-goal-modal').addEventListener('click', () => goalModal.close());
+
+    const goalDetailModal = document.getElementById('goal-detail-modal');
+    document.querySelectorAll('.open-goal-detail').forEach(btn => btn.addEventListener('click', () => goalDetailModal.showModal()));
+    document.getElementById('close-goal-detail').addEventListener('click', () => goalDetailModal.close());
+    document.getElementById('withdraw-goal-btn').addEventListener('click', () => goalDetailModal.close());
+    document.getElementById('deposit-goal-btn').addEventListener('click', () => goalDetailModal.close());
+
+    const tabActive = document.getElementById('tab-active');
+    const tabCompleted = document.getElementById('tab-completed');
+    const activeGoals = document.getElementById('active-goals');
+    const completedGoals = document.getElementById('completed-goals');
+    tabActive.addEventListener('click', () => {
+      activeGoals.classList.remove('hidden');
+      completedGoals.classList.add('hidden');
+      tabActive.classList.add('bg-cta', 'text-on-cta');
+      tabActive.classList.remove('text-on-surface-muted');
+      tabCompleted.classList.remove('bg-cta', 'text-on-cta');
+      tabCompleted.classList.add('text-on-surface-muted');
+    });
+    tabCompleted.addEventListener('click', () => {
+      completedGoals.classList.remove('hidden');
+      activeGoals.classList.add('hidden');
+      tabCompleted.classList.add('bg-cta', 'text-on-cta');
+      tabCompleted.classList.remove('text-on-surface-muted');
+      tabActive.classList.remove('bg-cta', 'text-on-cta');
+      tabActive.classList.add('text-on-surface-muted');
+    });
+  </script>
+
+
+</body></html>

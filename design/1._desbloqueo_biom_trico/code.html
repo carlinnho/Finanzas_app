@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desbloqueo — Mis Finanzas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5C7CFF',
+        'on-primary': '#0B1120',
+        'primary-text': '#8AA2FF',
+        'primary-container': '#263454',
+        'on-primary-container': '#FFFFFF',
+        'cta': '#FFFFFF',
+        'on-cta': '#0F172A',
+        'secondary': '#8AA2FF',
+        'on-secondary': '#0F172A',
+        'secondary-container': '#24314A',
+        'on-secondary-container': '#CDD0D6',
+        'background': '#17202E',
+        'on-background': '#FFFFFF',
+        'surface': '#202A3E',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#CDD0D6',
+        'on-surface-subtle': '#8F9BB3',
+        'surface-container-low': '#17202E',
+        'surface-container': '#202A3E',
+        'surface-container-high': '#2A364F',
+        'outline': '#3B4A68',
+        'outline-variant': '#2C3952',
+        'income': '#34EDB3',
+        'on-income': '#06281E',
+        'income-text': '#34EDB3',
+        'income-container': '#223F4C',
+        'on-income-container': '#34EDB3',
+        'expense': '#FF6B6B',
+        'on-expense': '#1F0707',
+        'expense-text': '#FF6B6B',
+        'expense-container': '#3B3243',
+        'on-expense-container': '#FF6F6F',
+        'budget': '#FBBF24',
+        'on-budget': '#231902',
+        'budget-text': '#FBBF24',
+        'budget-container': '#3B3C3B',
+        'on-budget-container': '#FBBF24',
+        'savings': '#5C7CFF',
+        'on-savings': '#0B1120',
+        'savings-text': '#8AA2FF',
+        'savings-container': '#283556',
+        'on-savings-container': '#CDD0D6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '15px',
+        'xl': '15px',
+        '2xl': '20px',
+        'full': '80px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'page-margin': '16px',
+        'section-gap': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.08px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.66px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.54px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-md mx-auto px-page-margin py-2xl flex flex-col justify-between gap-2xl" style="background-image: radial-gradient(circle at 15% 0%, rgba(92, 124, 255, 0.28) 0%, rgba(23, 32, 46, 0) 60%);" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Barra superior mínima de estado seguro -->
+    <header class="flex items-center justify-between pt-sm">
+      <div class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface border border-outline-variant text-on-surface-muted">
+        <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Modo Offline First</span>
+      </div>
+      <button type="button" id="toggle-error-btn" class="px-md py-xs rounded-full bg-surface border border-primary text-primary-text font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-md">Simular fallo</span>
+      </button>
+    </header>
+
+    <!-- Bloque central de identidad y huella -->
+    <section class="flex flex-col items-center text-center gap-xl my-auto">
+      <!-- Logotipo provisional -->
+      <div class="flex flex-col items-center gap-md">
+        <div class="w-16 h-16 rounded-2xl bg-surface border border-primary text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance_wallet</span>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Mis Finanzas</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted max-w-xs text-pretty">
+            Tu información financiera está protegida en este dispositivo con la seguridad nativa de Android.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tarjeta biométrica -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full bg-surface rounded-lg border border-outline-variant p-xl flex flex-col items-center gap-lg">
+        <div id="biometric-ring" class="w-20 h-20 rounded-full bg-primary-container border border-primary text-primary flex items-center justify-center">
+          <span id="biometric-icon" class="material-symbols-outlined text-[40px]" aria-hidden="true">fingerprint</span>
+        </div>
+
+        <div id="biometric-default-copy" class="flex flex-col gap-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Verifica tu identidad</h2>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted text-pretty">
+            Usa tu huella digital o desbloqueo biométrico del sistema para acceder.
+          </p>
+        </div>
+
+        <!-- Estado de autenticación cancelada o fallida (oculto por defecto) -->
+        <div id="biometric-error-box" role="alert" class="hidden w-full rounded-md bg-expense-container border border-expense/30 text-on-expense-container p-md flex items-start gap-sm text-left">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-xs" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Autenticación cancelada o fallida</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">No se pudo verificar tu huella digital. Inténtalo nuevamente desde el botón inferior.</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Acción principal -->
+    <footer class="flex flex-col gap-md pb-md">
+      <!-- COMPONENT: button-with-icon -->
+      <a href="../inicio/Inicio.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-sm px-xl py-lg rounded-full bg-cta text-on-cta font-label text-label-lg hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fingerprint</span>
+        <span data-design-text-token="label-lg">Desbloquear aplicación</span>
+      </a>
+      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-subtle text-center">
+        Gestionado por el sistema biométrico de Android
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById('toggle-error-btn');
+    const errorBox = document.getElementById('biometric-error-box');
+    const defaultCopy = document.getElementById('biometric-default-copy');
+    const ring = document.getElementById('biometric-ring');
+    const icon = document.getElementById('biometric-icon');
+    let hasError = false;
+
+    toggleBtn.addEventListener('click', () => {
+      hasError = !hasError;
+      if (hasError) {
+        errorBox.classList.remove('hidden');
+        defaultCopy.classList.add('hidden');
+        ring.classList.remove('bg-primary-container', 'border-primary', 'text-primary');
+        ring.classList.add('bg-expense-container', 'border-expense', 'text-expense');
+        icon.textContent = 'gpp_bad';
+        toggleBtn.querySelector('span').textContent = 'Restablecer';
+      } else {
+        errorBox.classList.add('hidden');
+        defaultCopy.classList.remove('hidden');
+        ring.classList.remove('bg-expense-container', 'border-expense', 'text-expense');
+        ring.classList.add('bg-primary-container', 'border-primary', 'text-primary');
+        icon.textContent = 'fingerprint';
+        toggleBtn.querySelector('span').textContent = 'Simular fallo';
+      }
+    });
+  </script>
+
+
+</body></html>
